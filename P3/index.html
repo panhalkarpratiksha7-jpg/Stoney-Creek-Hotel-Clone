@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Dark / Light Theme (CSS variables)</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <!-- checkbox (controls theme) -->
+  <input type="checkbox" id="theme-toggle" aria-label="Toggle theme">
+
+  <!-- label that acts as the toggle button -->
+  <label for="theme-toggle" class="theme-toggle" aria-hidden="false" role="button" tabindex="0">
+    <span class="sun">☀️</span>
+    <span class="moon">🌙</span>
+  </label>
+
+  <!-- page content (must be a sibling after the checkbox) -->
+  <div class="site">
+    <header class="site-header">
+      <div class="brand">Pratiksha Portfolio</div>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">Work</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <h1>Hi — I'm Pratiksha</h1>
+        <p>Frontend developer — I build clean, responsive websites with delightful UI.</p>
+        <a class="cta" href="#">See my work</a>
+      </section>
+
+      <section class="gallery">
+        <!-- Project 1 -->
+        <article class="card">
+          <img src="amazon_clone.png" alt="Amazon Clone Project">
+           <h3>Amazon Clone</h3>
+             <p>A fully responsive e-commerce clone built using HTML and CSS with functional product listings and a cart page.</p>
+             <a href="D:\Documents\CSS\Project\index.html" class="cta">View Project</a>
+        </article>
+
+      <!-- Project 2 -->
+       <article class="card">
+         <img src="hotel_clone.png" alt="Stoney Creek Hotel Website">
+            <h3>Stoney Creek Hotel Website</h3>
+            <p>A luxury hotel website with background video, hover effects, and modern design — inspired by real Stoney Creek Hotels.</p>
+             <a href="D:\Documents\CSS\Project\index1.html" class="cta">View Project</a>
+        </article>
+
+        <article class="card">
+          <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&h=350" alt="project 3">
+          <h3>Project Three</h3>
+          <p>Short description of the project and technologies used.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2025 Pratiksha • Built with ❤️</p>
+    </footer>
+  </div>
+
+</body>
+</html>

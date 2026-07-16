@@ -1,0 +1,219 @@
+/* -------------------------
+   Basic reset & layout
+   ------------------------- */
+*{
+   box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+html,body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* -------------------------
+   Theme variables (light = default)
+   All UI uses these variables
+   ------------------------- */
+.site {
+  --bg: #ffffff;
+  --panel: #f6f6f8;
+  --text: #222222;
+  --muted: #5a5a66;
+  --accent: #b66a32;        /* warm accent like Stoney Creek */
+  --card-shadow: 0 6px 18px rgba(17,17,17,0.06);
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background 300ms ease, color 300ms ease;
+}
+
+/* -------------------------
+   Checkbox hack: when checked -> dark theme variables
+   (checkbox must be BEFORE .site in DOM)
+   ------------------------- */
+#theme-toggle {
+  position: absolute;
+  left: -9999px; /* hidden but accessible */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* when checked, change variables for .site via sibling selector */
+#theme-toggle:checked ~ .site {
+  --bg: #0f1113;
+  --panel: #0c0d0f;
+  --text: #eef1f3;
+  --muted: #b9c0c6;
+  --accent: #f4a300; /* brighter accent in dark mode */
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* -------------------------
+   Theme toggle button (label)
+   ------------------------- */
+.theme-toggle {
+  position: fixed;
+  right: 18px;
+  top: 18px;
+  width: 54px;
+  height: 34px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,245,245,0.9));
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(17,17,17,0.08);
+  cursor: pointer;
+  user-select: none;
+  z-index: 999;
+  transition: background 250ms ease, transform 150ms ease;
+}
+
+/* Make label reflect dark mode visually by moving the knob using pseudo-element */
+.theme-toggle .sun,
+.theme-toggle .moon {
+  font-size: 14px;
+  line-height: 1;
+  width: 20px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* knob */
+.theme-toggle::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transform: translateX(0);
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1), background 300ms;
+}
+
+/* when checked, move the knob to the left or right (pick direction) */
+#theme-toggle:checked + .theme-toggle::after {
+  transform: translateX(20px); /* move knob to the right for dark (toggle visual) */
+  background: #111;
+}
+
+/* also make the label background adapt to theme */
+#theme-toggle:checked + .theme-toggle {
+  background: linear-gradient(180deg, rgba(30,30,30,0.9), rgba(16,16,16,0.95));
+  color: var(--muted);
+  transform: translateY(0);
+}
+
+/* -------------------------
+   Page structure styles
+   ------------------------- */
+.site-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 28px 8%;
+  gap: 20px;
+}
+
+.brand {
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--text);
+}
+
+.nav a {
+  margin-left: 18px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* hero */
+.hero {
+  padding: 40px 8% 28px;
+  max-width:1100px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.hero p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.cta {
+  display:inline-block;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: var(--card-shadow);
+}
+
+/* gallery grid */
+.gallery {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 12px 8% 60px;
+  max-width:1200px;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.card h3 {
+  margin: 14px;
+  color: var(--text);
+}
+
+.card p {
+  margin: 0 14px 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* hover lift */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* footer */
+.site-footer {
+  padding: 30px 8%;
+  color: var(--muted);
+  background: transparent;
+  text-align:center;
+}
+
+/* responsiveness */
+@media (max-width:700px) {
+  .theme-toggle { right: 12px; top: 12px; }
+  .site-header { padding: 20px 6%; }
+  .hero { padding: 30px 6px; }
+}
